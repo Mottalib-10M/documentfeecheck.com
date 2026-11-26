@@ -121,3 +121,19 @@ Build sans erreur (30 pages), vitest 130 verts, `check:statique` EXIT 0 (journal
 ### Défauts de factory nouveaux
 8. `LANG_TAGS.en = "en"` sert à la fois à `hreflang` et aux dates : un site britannique date ses sources à l'américaine (`Sources.astro` l. 30, `BaseLayout.astro` l. 201). `LOCALE_TAG` existe mais n'est pas utilisé par ces deux gabarits.
 9. Les boutons de `[data-boutons]` n'ont ni `data-valeur` ni identifiant : le plan de test doit les viser par leur texte (`button:has-text(…)`).
+
+## Phase de test du 2026-11-26 : validé au tour 01
+
+- Correctif C de la factory porté (commit 42a29b2) : fichiers identiques à la base, copiés depuis `_trame/_template` ; `KINDS` en fonction ; `typescript` + `tsc --noEmit` dans `check:statique`. Build, 139 tests, `check:statique` à 0.
+- Un passage sous le verrou : `check:navigateur` à 0 (layout 21 pages × 4 largeurs, premier écran, contraste, saisie), 83 captures, 0 erreur JS.
+- Tour 01 (`reports/test-naif-2026-11-26-tour01`, version 42a29b2) : Sarah 8 / 7 / 7, Liam 8 / 8 / 7, Margaret 8 / 7 / 8 ; moyennes 8,0 / 7,3 / 7,3. `check-test-naif.py` : 0 défaut.
+- Consigne de l'éditeur : un seul tour, aucune correction après. `main` = code testé. Les corrections écrites avant la consigne sont dans la branche locale `corrections-apres-tour01` (acabcad) : statique à 0, jamais vue dans un navigateur, jamais testée. À fusionner ou non (détail : `synthese.md` du tour).
+- Trois reproches principaux : aucun lien pour commander après le résultat ; le chiffre « 1 » imprimé sur le mot « documents » (page apostille) ; sigles et phrases internes (FCDO, GRO, « Forget it », nom de fichier sur la page Method).
+
+### Défauts de factory vus à cette phase
+10. `tsc --noEmit` : `astro.config.mjs` du gabarit, `item.lastmod = new Date(…)` (type string attendu) ; corrigé dans le site par `.toISOString()`.
+11. Test 26c §14 : il compare `def` à `params.exemple.valeurs.<id>` par identifiant seul ; un site où la même lettre sert à deux champs de sens différent échoue (4 ids renommés ici : `doc`, `pp`, `use`, `kn`).
+12. `NumberField` : `pr-14` fixe, une unité longue (« documents ») passe sous le chiffre.
+13. Libellés du correctif C : « Forget it » lu comme une rebuffade par les trois testeurs ; « so the other pages can use it » incompris.
+14. `engine.test.ts` (toutes les combinaisons) dépasse 5 s par test quand le Mac est chargé : `testTimeout` porté à 120 s dans le site.
+15. `PageLayout.astro` date encore avec `LANG_TAGS` (encart auteur « November 26, 2026 » sur un site britannique).
