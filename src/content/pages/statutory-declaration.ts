@@ -27,7 +27,7 @@ export default defineGuide({
       const { decl, readOn, M } = K(h);
       const ew = (x: number) => h.m(M.declarationFee('ew', 1, x).total!, 'uk'); const ie = (x: number) => h.m(M.declarationFee('ie', 1, x).total!, 'ie');
       return `<h2>Statutory declaration fee: where the law sets it</h2>
-${h.table(['Exhibits attached', 'England and Wales', 'Ireland'], [0, 1, 3, 5, 15, 20].map((x) => [x === 0 ? 'No exhibit' : x === 1 ? '1 exhibit' : `${x} exhibits`, ew(x), ie(x)]), `One person making the declaration. Regulated fees read on ${readOn}`, ['l', 'r', 'r'])}
+${h.table(['Exhibits attached', 'England and Wales', 'Ireland'], [0, 1, 3, 5, 15, 20].map((x) => [x === 0 ? 'None' : String(x), ew(x), ie(x)]), `One person making the declaration. Regulated fees read on ${readOn}`, ['l', 'r', 'r'])}
 <p>The English figures come from the ${h.src('ewOathFees', 'Commissioners for Oaths (Fees) Order 1993')}, which legislation.gov.uk shows only in its original version: a later amendment not yet carried into the online text cannot be ruled out. The Irish figures come from a ${h.src('ieOathFees', 'schedule published by the Supreme Court')}, which shows no date of effect. In both countries the fee belongs to the person who takes the declaration, and it is the same whether the document has one page or twenty.</p>
 <h2>Who can take the declaration</h2>
 ${h.table(['Country', 'Authorised persons', 'Regulated fee'], [

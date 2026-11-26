@@ -65,7 +65,7 @@ function certOut(t: CertType, v: V, copies = 1): MiniOut {
   if (!r.known) return notRead(`${r.office}: ${CERT_WORD[t]} certificate`, r.link);
   const raw: any = (P.cert as any)[j];
   const rows: Array<[string, string]> = [];
-  if (copies > 1) rows.push(...(r.first === r.extraEach ? [['Each copy', moneyJ(r.first, j)]] : [['First copy', moneyJ(r.first, j)], ['Each further copy', moneyJ(r.extraEach, j)]]) as Array<[string, string]>);
+  if (copies > 1) rows.push(['First copy', moneyJ(r.first, j)], ['Each further copy', moneyJ(r.extraEach, j)]);
   if (r.searchAdd) rows.push(['Search without a GRO index reference', moneyJ(r.searchAdd, j)]);
   rows.push(['Office', r.office], ['When', r.time || 'No time stated by the office']);
   if (j === 'sc') rows.push(['First copy on ScotlandsPeople', moneyJ(P.cert.sc.alt.fee, 'sc')]);
@@ -77,7 +77,7 @@ function certOut(t: CertType, v: V, copies = 1): MiniOut {
     : r.urgentApplied && copies > 1 && raw.all?.extra != null ? 'The office prices one fast certificate; further copies are counted here at its price for extra copies. Confirm it in the basket.'
     : undefined;
   const what = `${copies > 1 ? `${copies} ${CERT_WORD[t]} certificates` : `One ${CERT_WORD[t]} certificate`}, ${jurName(j)}`;
-  return { head: [what, moneyJ(r.total, j)], rows, alert, go: goTo(r.link), sources: `${srcName(r.src, j === 'sc' ? 'spOrder' : undefined)}, read on ${READ_ON}.` };
+  return { head: [what, moneyJ(r.total, j)], rows, alert, sources: `${srcName(r.src, j === 'sc' ? 'spOrder' : undefined)}, read on ${READ_ON}.` };
 }
 const certInputs = (t: CertType, more: MiniInput[] = []): MiniInput[] => [
   COUNTRY(t === 'birth' ? 'Country of birth' : t === 'marriage' ? 'Country of the marriage' : 'Country where the death was registered'), ...PLACE(), ...more,
@@ -183,14 +183,14 @@ const SPECS: Record<string, () => MiniSpec> = {
     title: 'British birth certificate with apostille: the total', cta: 'Other documents or other countries: all apostille fees',
     inputs: [{ ...SUB('uk'), label: 'Where the birth was registered', showIf: undefined },
       { id: 'u', label: 'Certificate service', def: 1, options: [opt(1, 'Standard'), opt(2, 'Priority')], showIf: (v) => !!v.ju && v.ju !== jNo('sc') },
-      { id: 'r', label: 'Where the Foreign Office posts it back to you', def: 2, options: [opt(1, 'A UK address'), opt(2, 'Europe'), opt(3, 'Rest of the world')] }],
+      { id: 'r', label: 'Where the apostilled certificate is sent', def: 2, options: [opt(1, 'A UK address'), opt(2, 'Europe'), opt(3, 'Rest of the world')] }],
     exemple: () => 'Example for a birth certificate sent to Spain for a wedding, standard service',
     run: (v) => {
       const nation = JURS[Math.round(v.ju) - 1] as 'ew' | 'sc' | 'ni';
       const r = ukBirthApostille(nation, { urgent: v.u === 2, returnTo: RETURN[Math.round(v.r) - 1] });
       return { head: [`Certificate, apostille and courier, ${jurName(nation)}`, money(r.total, 'uk')],
         rows: [[`Certificate from ${r.cert.office}`, money(r.cert.total, 'uk')], ['Paper apostille, Legalisation Office (FCDO)', money(r.ap.fees, 'uk')], ['Return courier, per 1.5 kg parcel', money(r.ap.courier, 'uk')], ['Certificate', r.cert.time], ['Apostille', r.ap.time ?? '']],
-        alert: nation === 'sc' ? SCOT_ALERT : 'Paper service only: the Foreign, Commonwealth and Development Office (FCDO) issues no electronic apostille for a birth certificate.',
+        alert: nation === 'sc' ? SCOT_ALERT : 'Paper service only: the FCDO issues no e-Apostille for a birth certificate.',
         sources: `${srcName(r.cert.src, 'fcdo')}, read on ${READ_ON}.` };
     },
   }),

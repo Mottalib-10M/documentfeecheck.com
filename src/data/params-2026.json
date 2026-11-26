@@ -87,7 +87,7 @@
   "apostille": {
     "_regle": "One office per country, except Canada: Global Affairs Canada for federal documents and eight provinces and territories, a provincial authority for AB, BC, ON, QC, SK.",
     "uk": { "office": "Legalisation Office of the Foreign, Commonwealth and Development Office (FCDO)", "paper": 45, "e": 35, "nextDay": 40, "urgent": 100, "courier": { "uk": 6, "europe": 32, "world": 42 }, "time": "usually up to 25 working days, plus courier or postage time", "eTime": "up to 2 working days", "src": "fcdo" },
-    "ie": { "office": "Department of Foreign Affairs (Authentications)", "fee": 40, "time": "3 to 7 working days from the day the documents arrive, not counting the time in the post", "counterTime": "30 minutes at the counter, 5 documents at most", "src": "dfaIe" },
+    "ie": { "office": "Department of Foreign Affairs (Authentications)", "fee": 40, "time": "3 to 7 working days by post, postage excluded", "counterTime": "30 minutes at the counter, 5 documents at most", "src": "dfaIe" },
     "ca": { "office": "Global Affairs Canada", "fee": 0, "time": "25 business days, plus 5 to 10 business days of mailing", "src": "gacReq", "srcTime": "gacTime", "covers": ["mb", "nb", "nl", "nt", "ns", "nu", "pe", "yt"],
       "provinces": {
         "on": { "office": "Official Documents Services (Ontario)", "notarized": 16, "official": 32, "time": "within 15 business days", "src": "onApostille" },

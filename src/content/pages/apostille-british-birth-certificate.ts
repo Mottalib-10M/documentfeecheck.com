@@ -9,7 +9,7 @@ export default defineGuide({
     title: 'Apostille British Birth Certificate: Total Cost in 2026',
     description: 'Apostille on a British birth certificate: the certificate from the GRO, NRS or GRONI, the FCDO paper apostille and the return courier, added up, with the times.',
     h1: 'Apostille on a British birth certificate: the full cost',
-    intro: 'To apostille a British birth certificate you pay the register office, then the Foreign Office and its courier: see the total for your case.',
+    intro: 'To apostille a British birth certificate you pay twice, the register office then the FCDO: see the total for your case.',
     resume: (h) => {
       const { cert, ap, M } = K(h);
       const ex = M.ukBirthApostille('ew', { returnTo: 'europe' });
