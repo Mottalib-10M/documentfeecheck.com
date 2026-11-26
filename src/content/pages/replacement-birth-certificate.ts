@@ -7,7 +7,7 @@ export default defineGuide({
   en: {
     slug: 'replacement-birth-certificate', nav: 'Replacement birth certificate', card: 'Fee and waiting time for a new birth certificate, by place of birth.',
     title: 'Replacement Birth Certificate 2026: Official Fee and Wait',
-    description: 'Replacement birth certificate fees in 2026 by place of birth: England, Scotland, Ireland, every Canadian province read, Australian states and New Zealand.',
+    description: 'Replacement birth certificate fees in 2026 by place of birth: England, Scotland, Ireland, Canadian provinces, Australian states and New Zealand, with times.',
     h1: 'Replacement birth certificate: the official fee and the wait',
     intro: 'A replacement birth certificate comes from the register office of the place where you were born: choose it to see the fee and the time.',
     resume: (h) => {
