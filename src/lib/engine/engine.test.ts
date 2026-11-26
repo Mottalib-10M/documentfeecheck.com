@@ -183,7 +183,7 @@ describe('declarations, licences, land register, divorce copies', () => {
 });
 
 describe('tools: every combination of choices answers without error and never shows NaN or undefined', () => {
-  for (const kind of KINDS) it(kind, () => {
+  for (const kind of KINDS()) it(kind, () => {
     const spec = getSpec(kind, 'en');
     const choix = spec.inputs.map((i) => (i.options ? i.options.map((o) => Number(o.value)) : [i.def, 0, 3, 12]));
     let n = 0;

@@ -214,13 +214,13 @@ const SPECS: Record<string, () => MiniSpec> = {
 
   certify: () => ({
     title: 'Certify a copy: who can do it, and the official alternative', cta: 'A passport copy for another country',
-    inputs: [COUNTRY('Country you are in'), ...PLACE((v) => v.d === 2),
-      { id: 'd', label: 'Document to copy', def: 0, choisir: 'Choose the document to copy', options: [opt(1, 'Passport, driving licence or other identity document'), opt(2, 'Birth, marriage or death certificate'), opt(3, 'Diploma, bank statement or another paper')] }],
+    inputs: [COUNTRY('Country you are in'), ...PLACE((v) => v.doc === 2),
+      { id: 'doc', label: 'Document to copy', def: 0, choisir: 'Choose the document to copy', options: [opt(1, 'Passport, driving licence or other identity document'), opt(2, 'Birth, marriage or death certificate'), opt(3, 'Diploma, bank statement or another paper')] }],
     exemple: (v) => `Example for a document copied in ${placeName(v)}`,
     run: (v) => {
       const c = country(v); const k: any = P.certify[c];
       const who: Array<[string, string]> = [['Who can certify a photocopy', k.who], ...(k.not ? [['Who cannot', k.not] as [string, string]] : []), ['Their fee', 'Not set by law: the person may charge, or not']];
-      if (v.d !== 2) return { head: ['Official fee to certify a copy', 'None set'], rows: who, alert: k.caveat ?? (k.inPersonOnly ? 'Copies are certified in person: the certifier must see the original.' : undefined), sources: `${srcName(k.src)}, read on ${READ_ON}.` };
+      if (v.doc !== 2) return { head: ['Official fee to certify a copy', 'None set'], rows: who, alert: k.caveat ?? (k.inPersonOnly ? 'Copies are certified in person: the certifier must see the original.' : undefined), sources: `${srcName(k.src)}, read on ${READ_ON}.` };
       const j = pickJ(v); const r = certCost(j, 'birth');
       if (!r.known) return notRead(`${r.office}: a second official certificate`, r.link);
       return { head: [`A second official certificate from ${jurName(j)}`, moneyJ(r.total, j)], rows: [['Office', r.office], ['When', r.time || 'No time stated by the office'], ...who], alert: 'A certificate issued by the register office is already an official copy: ask the body which of the two it wants before paying for either.', sources: `${srcName(r.src, k.src)}, read on ${READ_ON}.` };
@@ -309,10 +309,10 @@ const SPECS: Record<string, () => MiniSpec> = {
     title: 'Statutory declaration: the witness’s fee', cta: 'Which form to use',
     inputs: [listField('q', 'Where you make the declaration', 'Choose where you make it', DECL_KEYS.map((k) => DECL_NAME[k]), [1, 6, 4]),
       NUM('x', 'Exhibits attached', EX.x, 'exhibits', 100, { showIf: (v) => v.q === 1 || v.q === 4 }),
-      NUM('p', 'People making the same declaration', 1, 'people', 10, { showIf: (v) => v.q === 1 })],
+      NUM('pp', 'People making the same declaration', 1, 'people', 10, { showIf: (v) => v.q === 1 })],
     exemple: (v) => `Example for one person and ${Math.round(v.x) === 0 ? 'no exhibit' : `${Math.round(v.x)} exhibits`}, ${DECL_NAME[DECL_KEYS[Math.round(v.q) - 1]]}`,
     run: (v) => {
-      const k = DECL_KEYS[Math.round(v.q) - 1]; const r = declarationFee(k, v.p, v.x); const d: any = (P.declaration as any)[k]; const c = r.country;
+      const k = DECL_KEYS[Math.round(v.q) - 1]; const r = declarationFee(k, v.pp, v.x); const d: any = (P.declaration as any)[k]; const c = r.country;
       const who: [string, string] = ['Who can take it', r.who];
       if (!r.regulated) return { head: [`Fee in ${DECL_NAME[k]}`, 'Not set by law'], rows: [who, ['What to expect', k === 'au' ? 'The digital declaration through myGov needs no witness; a witness may or may not charge' : k === 'nz' ? 'A solicitor or notary may charge for the service' : 'The person may charge a fee: ask before you go']], sources: `${srcName(d.srcWho, d.srcAct)}, read on ${READ_ON}.` };
       if (k === 'ni') return { head: ['At the court office, Northern Ireland', money(r.total!, c)], rows: [who], alert: 'Fee charged by the court office. The fee of a private solicitor or commissioner was not on the pages we read.', sources: `${srcName(d.src, d.srcWho)}, read on ${READ_ON}.` };
@@ -324,13 +324,13 @@ const SPECS: Record<string, () => MiniSpec> = {
   declform: () => ({
     title: 'Statutory declaration form: which one applies', cta: 'Can it be done online?',
     inputs: [COUNTRY('Country where the declaration is made'),
-      { id: 'p', label: 'What the declaration is for', def: 2, options: [opt(1, 'Enrolling a deed poll at the court (England and Wales)'), opt(2, 'Anything else')], showIf: (v) => v.c === cNo('uk') },
+      { id: 'use', label: 'What the declaration is for', def: 2, options: [opt(1, 'Enrolling a deed poll at the court (England and Wales)'), opt(2, 'Anything else')], showIf: (v) => v.c === cNo('uk') },
       { id: 'b', label: 'Who asked for it', def: 1, options: [opt(1, 'A Commonwealth (federal) body'), opt(2, 'A state or territory body, or a state court')], showIf: (v) => v.c === cNo('au') }],
     exemple: (v) => `Example for a declaration made in ${IN_NAME[country(v)]}`,
     run: (v) => {
       const c = country(v);
       const out = (form: string, rows: Array<[string, string]>, key: string, alert?: string): MiniOut => ({ verdict: true, head: ['Form to use', form], rows, alert, go: goTo(sourceLink(key)), sources: `${srcName(key)}, read on ${READ_ON}.` });
-      if (c === 'uk') return v.p === 1
+      if (c === 'uk') return v.use === 1
         ? out('Form LOC021', [['What it is', 'The statutory declaration filed with the deed poll (form LOC020) and the list of documents (form LOC027)'], ['Who takes it', (P.declaration as any).ew.who]], 'deedEnrol')
         : out('No numbered form', [['Wording', 'The form of words in the Schedule to the Statutory Declarations Act 1835, typed on plain paper'], ['Who takes it', (P.declaration as any).ew.who], ['Check first', 'The body asking may supply its own template']], 'sda1835');
       if (c === 'ie') return out('No numbered form', [['Wording', 'The form in the Schedule to the Statutory Declarations Act 1938'], ['Who takes it', (P.declaration as any).ie.who]], 'sda1938');
@@ -387,14 +387,14 @@ const SPECS: Record<string, () => MiniSpec> = {
   divorce: () => ({
     title: 'Copy of a divorce order: where to ask, what it costs', cta: 'Sending it abroad? Apostille fees',
     inputs: [listField('q', 'Where the divorce was granted', 'Choose where the divorce was granted', DIV_KEYS.map((k) => DIV_NAME[k]), [1, 5, 8]),
-      { id: 'k', label: 'Do you know the case number and the court?', def: 1, options: [opt(1, 'Yes'), opt(2, 'No')], showIf: (v) => v.q === 1 },
-      NUM('d', 'Period to search', EX.d, 'periods of 10 years', 10, { showIf: (v) => v.q === 1 && v.k === 2 }),
+      { id: 'kn', label: 'Do you know the case number and the court?', def: 1, options: [opt(1, 'Yes'), opt(2, 'No')], showIf: (v) => v.q === 1 },
+      NUM('d', 'Period to search', EX.d, 'periods of 10 years', 10, { showIf: (v) => v.q === 1 && v.kn === 2 }),
       NUM('p', 'Pages of the judgment', EX.p, 'pages', 500, { showIf: (v) => v.q === 7 }),
       { id: 'b', label: 'How you ask', def: 1, options: [opt(1, 'In person at the registry'), opt(2, 'By mail')], showIf: (v) => v.q === 6 }],
     exemple: (v) => `Example for one copy, ${DIV_NAME[DIV_KEYS[Math.round(v.q) - 1]]}`,
     run: (v) => {
       const k = DIV_KEYS[Math.round(v.q) - 1]; const c = DIV_COUNTRY[k]; const D: any = (P.divorce as any)[k];
-      const r = divorceCopy(k, { caseKnown: v.k !== 2, decades: v.d, pages: v.p, byMail: v.b === 2 });
+      const r = divorceCopy(k, { caseKnown: v.kn !== 2, decades: v.d, pages: v.p, byMail: v.b === 2 });
       if (!r.known) return notRead(r.office, r.link);
       if (!r.published) return notPublished(r.office, `The fee page lists ${money(D.application, c)} to apply for a dissolution and says all other Family Court applications have no fee; it gives no price for a copy of the order`, r.link);
       const rows: Array<[string, string]> = [['Where to ask', r.office]];
@@ -425,7 +425,7 @@ const SPECS: Record<string, () => MiniSpec> = {
   }),
 };
 
-export const KINDS = Object.keys(SPECS);
+export const KINDS = () => Object.keys(SPECS);
 export function getSpec(kind: string, _lang: string): MiniSpec {
   const f = SPECS[kind];
   if (!f) throw new Error(`mini-specs : aucun mini-simulateur « ${kind} » — à décrire dans src/lib/mini-specs.ts`);
