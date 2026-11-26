@@ -5,7 +5,7 @@ Formalités, apostille, copies d'actes : UK, IE, CA, AU, NZ, anglais seul. Aucun
 ## État exact
 - Généré par `new-site.py` depuis `_trame/_cfg-documentfeecheck.com.json` (domaine vierge, clé IndexNow créée, ligne du registre présente : `documentfeecheck.com gb DF`, l. 333).
 - **31 fichiers HTML** : accueil + 18 pages de contenu (toutes celles du plan) + 8 pages de service + 404 + `/embed/document-fee-finder/` + racine de redirection. 21 pages indexables.
-- `npm run build` : sans erreur. `npx vitest run` : **130 tests verts** (5 fichiers). `npm run check:statique` : **EXIT 0** (journal `reports/documentfeecheck.com-check-statique-2026-11-26.log`) : check-seo 0, check-unique 0, check-trame 0, check-liens 0, check-simulateurs 0 défaut, check-portefeuille 0, check-cookies 0, check-droits 0, check-regles 0, check-motcle 0 ; check-sources : 111 sources, 0 morte, 14 bloquées aux robots (403, à ouvrir à la main), 0 à 3 injoignables selon le passage (réseau).
+- `npm run build` : sans erreur. `npx vitest run` : **130 tests verts** (5 fichiers). `npm run check:statique` : **EXIT 0** (journal `reports/documentfeecheck.com-check-statique-2026-11-26.log`) : check-seo 0, check-unique 0, check-trame 0, check-liens 0, check-simulateurs 0 défaut, check-portefeuille 0, check-cookies 0, check-droits 0, check-regles 0, check-motcle 0 ; check-sources : 111 sources, 0 morte, 14 bloquées aux robots (403, à ouvrir à la main), 0 à 3 injoignables selon le passage (dernier passage : 3, dont hss.gov.nt.ca en 504 ; les mêmes URL répondaient au passage précédent).
 - `git init` + commit local. Aucun remote, aucun push, aucun déploiement, aucun achat.
 - Non faits (reportés par le brief) : `check:navigateur`, captures, testeurs naïfs, Keyword Planner page par page (volume par page : **non mesuré**).
 
@@ -57,12 +57,12 @@ Affichés « Not published » (l'office ne donne pas de montant sur la page lue)
 5. Identité légale : `legalForm`, SIREN, téléphone vides (convention du portefeuille) ; GA4 / Clarity non posés.
 
 ## Écarts assumés
-- 9 listes courtes décisives passées en boutons sans valeur d'avance (`choisir`) ; 3 avertissements de `check-simulateurs` restent (`ukbirth-r`, `passport-h`, liste de retour) : ce sont des valeurs du personnage d'exemple (Espagne), gardées exprès.
+- 7 listes courtes décisives passées en boutons sans valeur d'avance (`choisir`) ; 1 avertissement de `check-simulateurs` reste (`ukbirth-r`, destination du retour) : c'est une valeur du personnage d'exemple (l'Espagne, donc « Europe »), gardée exprès.
 - Deux libellés au lieu d'un pour une valeur absente : « Not verified » (page de l'office non lue par nous) et « Not published » (l'office ne publie pas le montant). Le brief donnait une seule formule ; la distinguer évite d'écrire qu'un office ne publie pas un tarif qu'il publie.
 - Pas de liste des pays de La Haye dans le site : le lecteur répond oui / non, avec le lien vers la table HCCH.
 
 ## Défauts de factory rencontrés
-1. `_template/src/components/Sources.astro` (l. 36 et 40 du gabarit) : la regex `/^\d{4}-\d{2}-\d{2}$/` écrite dans le gabarit fait échouer `astro build` (« Duplicate flag "m" in regular expression », Sources.astro:66) dès qu'une page importe le composant. Corrigé dans le site (date calculée dans le frontmatter). Les sites qui n'importent pas `Sources.astro` ne le voient pas.
+1. `_template/src/components/Sources.astro` (l. 38 et 42 du gabarit) : la regex `/^\d{4}-\d{2}-\d{2}$/` écrite dans le gabarit fait échouer `astro build` (« Duplicate flag "m" in regular expression », Sources.astro:66) dès qu'une page importe le composant. Corrigé dans le site (date calculée dans le frontmatter). Les sites qui n'importent pas `Sources.astro` ne le voient pas.
 2. `_template/scripts/gen-legal-pages.py` : sans `GA4_ID`, il dit « pages en place laissées telles quelles » alors qu'un site neuf n'a ni `privacy.astro` ni `cookies.astro` ; il faut `--force`.
 3. `new-site.py` ne crée aucune page (`src/pages/<langue>/`), ni `routes.ts`, `nav.ts`, `ui.ts`, `engine/params.ts` : `BaseLayout` et `PageLayout` les importent, le site généré ne compile pas tel quel.
 4. `new-site.py` inscrit `documentfeecheck.com gb DF` au registre ; le §19.1 attend `<domaine> <pays> propre` une fois l'icône dessinée, et le brief interdit d'éditer le registre à la main : ligne à mettre à jour par l'éditeur.
