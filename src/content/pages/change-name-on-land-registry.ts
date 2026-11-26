@@ -38,7 +38,7 @@ ${h.table(['Item', 'What HM Land Registry asks', 'Cost'], [
 <h2>Deed poll, divorce and other changes</h2>
 <p>The page we read covers marriage and civil partnership. It does not describe what to send after a deed poll, a divorce or a change of gender. The tool therefore shows the same form and the same absence of fee for a deed poll, with a warning: confirm the evidence with HM Land Registry first. If you need the deed poll itself, see the ${h.a('change-of-name-deed', 'deed poll routes')}.</p>
 <h2>Scotland and Northern Ireland</h2>
-<p>Land in Scotland is registered by Registers of Scotland (${unread('rosName')}), and land in Northern Ireland by Land & Property Services (${unread('lpsName')}). Both pages refused automated reading on ${readOn}. We show no fee and no form number for them rather than repeat one we have not checked.</p>
+<p>Land in Scotland is registered by Registers of Scotland (${unread('rosName')}), and land in Northern Ireland by Land & Property Services (${unread('lpsName')}). Registers of Scotland refused automated reading on ${readOn}; the Northern Ireland page we could read says nothing about a change of name or its fee. We show no fee and no form number for them rather than repeat one we have not checked.</p>
 <h2>While you are updating records</h2>
 <p>The land register is usually the last record people think of. The ${h.a('change-name-on-driving-licence', 'driving licence')} is free to update too, and the certificate you will be asked for everywhere is priced on the ${h.a('marriage-certificate', 'marriage certificate page')}.</p>`;
     },

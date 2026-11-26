@@ -50,10 +50,18 @@ describe('certificates', () => {
     expect(certCost('qld', 'birth', { urgent: true }).total).toBeCloseTo(92.55, 2);
     expect(certCost('wa', 'death', { urgent: true }).total).toBe(104);
     expect(certCost('sa', 'birth', { urgent: true }).total).toBe(122);
+    // Read on 2026-11-26 (relecture): Saskatchewan, and the marriage and death pages of QLD, WA, SA.
+    expect(certCost('sk', 'birth').total).toBe(35);
+    expect(certCost('sk', 'birth', { long: true }).total).toBe(40);
+    expect(certCost('sk', 'death', { copies: 2 }).total).toBe(70);
+    expect(certCost('qld', 'marriage', { urgent: true }).total).toBeCloseTo(92.55, 2);
+    expect(certCost('qld', 'death').total).toBeCloseTo(58.1, 2);
+    expect(certCost('wa', 'marriage', { urgent: true }).total).toBe(104);
+    expect(certCost('sa', 'marriage', { urgent: true }).total).toBe(122);
   });
   it('New Zealand NZ$35', () => expect(certCost('nz', 'death', { copies: 2 }).total).toBe(70));
   it('offices we could not read give no figure, only a link', () => {
-    for (const [j, t] of [['sk', 'birth'], ['nb', 'birth'], ['yt', 'death'], ['nu', 'birth'], ['tas', 'birth'], ['act', 'marriage'], ['ntau', 'death'], ['qld', 'marriage'], ['wa', 'marriage'], ['sa', 'marriage']] as const) {
+    for (const [j, t] of [['nb', 'birth'], ['yt', 'death'], ['nu', 'birth'], ['tas', 'birth'], ['act', 'marriage'], ['ntau', 'death']] as const) {
       const r = certCost(j, t);
       expect(r.known, `${j} ${t}`).toBe(false);
       expect(r.total).toBe(0);

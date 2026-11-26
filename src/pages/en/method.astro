@@ -38,7 +38,7 @@ const C: any = P.cert; const A: any = P.apostille;
     </ul>
     <p>Each currency stays as charged. The tools never convert, and never add a fee the office does not publish: a notary's or solicitor's charge is named, not estimated.</p>
     <h2>4. Offices we could not read</h2>
-    <p>These official pages refused automated reading or timed out on {d(P.retrieved_at)}. No amount from them appears on the site; the tools show "not verified" and this link.</p>
+    <p>These official pages refused automated reading, timed out or gave no amount on {d(P.retrieved_at)}. No amount from them appears on the site; the tools show "not verified" and this link.</p>
     <ul>{unread.map((u) => <li><a href={u.url} rel="nofollow noopener" target="_blank">{u.label}</a></li>)}</ul>
     <h2>5. Points to keep in mind</h2>
     <ul>

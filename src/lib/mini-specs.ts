@@ -41,7 +41,7 @@ const goTo = (l: Link | null): [string, string] | undefined => (l ? [`Open the o
 const notRead = (office: string, link: Link | null): MiniOut => ({
   head: [office, 'Not verified'], vide: true,
   alert: 'Amount not read on the office’s own page: we show no figure.',
-  rows: [['Why', `This office’s page refused automated reading on ${READ_ON}; a figure copied from another site could be out of date.`]],
+  rows: [['Why', `On ${READ_ON} we could not read this amount on the office’s own page (the page was blocked, timed out or gave no amount); a figure copied from another site could be out of date.`]],
   go: goTo(link),
 });
 /** An office that publishes no amount on the page we read. */
@@ -58,7 +58,7 @@ const LONG_LABEL: Record<CertType, string> = { birth: 'Long form or certified co
 const hasLong = (t: CertType) => (v: V) => !!v.c && !!pickJSafe(v) && certEntry(pickJSafe(v)!, t)?.long != null;
 const hasUrgent = (t: CertType) => (v: V) => { const j = pickJSafe(v); if (!j) return false; const e = certEntry(j, t); return !!e && (e.urgent != null || e.urgentAdd != null); };
 function pickJSafe(v: V): Jur | null { if (!v.c) return null; const j = pickJ(v); return j ?? null; }
-const SCOT_ALERT = `Two official pages, two prices: National Records of Scotland shows ${moneyJ(P.cert.sc.all.fee, 'sc')} (page updated ${displayDate(P.sources.nrsOrder.published, 'en-GB')}), ScotlandsPeople shows ${moneyJ(P.cert.sc.alt.fee, 'sc')}. Postage is added at checkout.`;
+const SCOT_ALERT = `Two official pages, two prices: National Records of Scotland shows ${moneyJ(P.cert.sc.all.fee, 'sc')} (page updated ${displayDate(P.sources.nrsOrder.published, 'en-GB')}), ScotlandsPeople, the site it sends online orders to, shows ${moneyJ(P.cert.sc.alt.fee, 'sc')}. Postage is added at checkout.`;
 function certOut(t: CertType, v: V, copies = 1): MiniOut {
   const j = pickJ(v);
   const r = certCost(j, t, { copies, urgent: v.u === 2, long: v.f === 2, noIndex: v.i === 2 });
@@ -122,7 +122,7 @@ const SPECS: Record<string, () => MiniSpec> = {
 
   birth: () => ({
     title: 'Replacement birth certificate: fee and time', cta: 'Need it for another country? Add the apostille',
-    inputs: certInputs('birth', [YN('i', 'Do you have the GRO index reference?', { def: 1, options: [opt(1, 'Yes'), opt(2, 'No')], showIf: (v) => v.c === cNo('uk') && v.ju === jNo('ew') && v.u !== 2 })]),
+    inputs: certInputs('birth', [YN('i', 'Do you have the index reference of the birth entry (GRO index)?', { def: 1, options: [opt(1, 'Yes'), opt(2, 'No')], showIf: (v) => v.c === cNo('uk') && v.ju === jNo('ew') && v.u !== 2 })]),
     exemple: (v) => `Example for one standard birth certificate from ${placeName(v)}`,
     run: (v) => certOut('birth', v),
   }),
@@ -166,7 +166,7 @@ const SPECS: Record<string, () => MiniSpec> = {
   legalise: () => ({
     title: 'Apostille or full legalisation: your route', cta: 'Apostille fees and times in detail',
     inputs: [COUNTRY(), SUB('ca'),
-      { id: 'h', label: 'Is the destination country a party to the Apostille Convention?', def: 1, options: [opt(1, 'Yes, it is on the HCCH list'), opt(2, 'No, it is not on the list')] },
+      { id: 'h', label: 'Is the destination country a party to the Apostille Convention?', def: 1, options: [opt(1, 'Yes, it is on the official list of member countries'), opt(2, 'No, it is not on the list')] },
       NUM('n', 'Documents', EX.n, 'documents', 50)],
     exemple: (v) => `Example for ${Math.round(v.n) === 1 ? 'one document' : `${Math.round(v.n)} documents`} issued in ${IN_NAME[country(v)]} for Spain, a party to the Convention`,
     run: (v) => {
@@ -189,7 +189,7 @@ const SPECS: Record<string, () => MiniSpec> = {
       const nation = JURS[Math.round(v.ju) - 1] as 'ew' | 'sc' | 'ni';
       const r = ukBirthApostille(nation, { urgent: v.u === 2, returnTo: RETURN[Math.round(v.r) - 1] });
       return { head: [`Certificate, apostille and courier, ${jurName(nation)}`, money(r.total, 'uk')],
-        rows: [[`Certificate from ${r.cert.office}`, money(r.cert.total, 'uk')], ['Paper apostille, FCDO Legalisation Office', money(r.ap.fees, 'uk')], ['Return courier, per 1.5 kg parcel', money(r.ap.courier, 'uk')], ['Certificate', r.cert.time], ['Apostille', r.ap.time ?? '']],
+        rows: [[`Certificate from ${r.cert.office}`, money(r.cert.total, 'uk')], ['Paper apostille, Legalisation Office (FCDO)', money(r.ap.fees, 'uk')], ['Return courier, per 1.5 kg parcel', money(r.ap.courier, 'uk')], ['Certificate', r.cert.time], ['Apostille', r.ap.time ?? '']],
         alert: nation === 'sc' ? SCOT_ALERT : 'Paper service only: the FCDO issues no e-Apostille for a birth certificate.',
         sources: `${srcName(r.cert.src, 'fcdo')}, read on ${READ_ON}.` };
     },

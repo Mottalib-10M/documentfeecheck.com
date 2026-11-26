@@ -69,3 +69,55 @@ Affichés « Not published » (l'office ne donne pas de montant sur la page lue)
 5. `MiniSim` : une liste courte réglée d'avance ne peut pas s'afficher en boutons sans perdre sa valeur d'exemple (`enBoutons` exige `choisir`).
 6. `check-sources.mjs` : 0 à 3 « injoignables » d'un passage à l'autre sur les mêmes URL (pas de nouvel essai).
 7. Le plan de préparation donnait £3 pour la copie du registre foncier ; la page officielle dit £7.
+
+## Relecture du 2026-11-26 (avant la phase de test)
+
+Build sans erreur (30 pages), vitest 130 verts, `check:statique` EXIT 0 (journal `reports/documentfeecheck.com-check-statique-2026-11-26-relecture.log` ; check-sources : 118 sources, 0 morte, 4 injoignables, 14 bloquées aux robots). Plan de test : `reports/PLAN-TEST.md`. Aucun navigateur lancé.
+
+### Confirmé sur la source officielle (lu le 2026-11-26)
+- **Irlande du Nord** (nidirect.gov.uk/articles/ordering-life-event-certificates) : « One certificate … £15.00 », « additional copies cost £8.00 each », « Priority certificate (certificate fee plus priority fee) £20.00 » : £20 est bien un prix total, plus une hypothèse. Le prix d'une copie supplémentaire en priorité n'est pas écrit (l'outil le dit déjà).
+- **Commissioners for oaths, E&W** (legislation.gov.uk/uksi/1993/2297) : £5.00 par personne, £2.00 par pièce ; « currently only available in its original format ». La loi qui fait d'un solicitor un commissioner : Legal Services Act 2007, s 183 (lue) ; l'article 81 du Solicitors Act 1974 est abrogé depuis 2010.
+- **Commissioners for oaths, IE** (docx de supremecourt.ie) : €10, €2 par pièce, « not exceeding for all exhibits €30 » ; pas de date d'effet.
+- **NZ permis** (govt.nz, page du 15-08-2024) : « It costs $26.30 for a replacement photo driver licence. » Les pages nzta.govt.nz reviennent vides : pas de seconde confirmation.
+- **DFAT** : formulaire DLRF 1225 « effective 1 January 2026 » (PDF lu en entier) : Apostille A$105, Authentication A$105, « Fees are adjusted annually in line with the CPI on 1 January each year ». smartraveller.gov.au et dfat.gov.au : délai dépassé.
+- **Final order, avril 2022** : SI 2022/283, « The Divorce, Dissolution and Separation Act 2020 comes into force on 6th April 2022 ».
+- **Fair Work Act 2009** (compilation du 7-07-2026, legislation.gov.au) : s 95 « This Subdivision applies to employees, other than casual employees » ; s 107(2)(a) « as soon as practicable (which may be a time after the leave has started) » ; s 107(3) « evidence that would satisfy a reasonable person » ; s 107(5) awards et accords.
+- **Statutory Declarations Act 1959** (compilation du 1-01-2024) : s 11 « A person must not intentionally make a false statement in a statutory declaration », 4 ans ; Amendment Act 2023 en vigueur le 1-01-2024 ; Regulations 2023 : 17 professions + 40 catégories, « at least 2 documents ».
+- **Loi de 1835**, s 18 : « any justice of the peace, notary public, or other officer now by law authorized to administer an oath » ; fausse déclaration : Perjury Act 1911 s 5 (E&W), Statutory Declarations Act 1938 s 6 (IE), lus.
+- **Écosse** : nrscotland.gov.uk (16-11-2026) £15 / £10 ; scotlandspeople.gov.uk « A certificate costs £12 ». La contradiction demeure ; la page NRS renvoie les commandes en ligne vers ScotlandsPeople.
+- Ontario, mariage : « may take up to 8 weeks after your marriage is registered » (lu).
+
+### Corrigé ou rempli selon la source
+- **Saskatchewan, actes** (ehealthsask.ca, 3 pages) : naissance $35 (court), $40 (long) ; mariage et décès $35, copie de l'enregistrement $55 ; aucun délai, aucun service rapide publié.
+- **Queensland** : mariage et décès $58.10, urgent +$34.45, 10 jours ouvrés / 2 jours (pages du 12-11-2026).
+- **Australie-Occidentale, mariage** : $60, priorité +$44 (wa.gov.au/service/justice/civil-law/marriages, 18-09-2026).
+- **Australie-Méridionale, mariage** : $72, priorité +$50 (page « marriage-or-relationship », 25-11-2026).
+- Textes des pages mis d'accord avec ces lectures (accueil, naissance, mariage, décès, changement de nom, méthode) ; 7 sources ajoutées, 3 entrées `unread` retirées ; tests du moteur mis à jour.
+- Divorce en Écosse : la page des tribunaux renvoie vers ScotlandsPeople (£12) ; le site garde £15 (NRS) et affiche maintenant les deux.
+- « Not verified » : la raison affichée ne dit plus seulement « refused automated reading » (faux pour deux offices lus sans montant) mais « blocked, timed out or gave no amount ».
+
+### Retiré
+- « though solicitors charge these amounts in practice » (aucune source) ; « in practice any solicitor » devient « usually a solicitor ».
+- « Australian registries raise their fees on 1 July each year » et « 1 April for several Canadian provinces » : généralisations ; seuls NSW, Victoria et le Québec sont nommés.
+
+### Restés illisibles (toujours « Not verified », aucun chiffre)
+- 403 : Nouveau-Brunswick, Yukon, Nunavut, Tasmanie, ACT, Territoire du Nord, ndls.ie, ros.gov.uk.
+- Délai dépassé : fcfcoa.gov.au, ag.gov.au, fairwork.gov.au.
+- Saskatchewan, changement de nom : page lue, aucun tarif (« Call eHealth … fees »).
+- NI, registre foncier : finance-ni.gov.uk lue, rien sur le changement de nom.
+- **HCCH** (130 parties, Espagne 1978, Canada 2024) : lu à la construction, injoignable à la relecture (délai dépassé, 3 essais). Laissé tel quel : à confirmer dans un navigateur.
+
+### Lecture du HTML (accueil + 7 pages) : défauts corrigés
+- Sigles jamais développés : FCDO, DFAT, DVLA, DVA écrits en toutes lettres à leur première mention et dans les noms d'office des outils ; « HCCH list » remplacé par « official list of member countries » ; « GRO index reference » explicité dans le libellé.
+- Dates des sources à l'américaine (« November 26, 2026 ») alors que les pages écrivent « 26 November 2026 » : `Sources.astro` et le pied utilisent `LOCALE_TAG`.
+- Aucun reste d'un autre site, aucun lien vers le portefeuille ; les États-Unis n'apparaissent que dans les mentions légales (hébergeur) et la phrase « It does not cover the United States ».
+
+### À relire par un humain
+- Les 8 offices en 403 et les 3 sites fédéraux australiens, dans un navigateur.
+- HCCH ; nzta.govt.nz (NZ$26.30 daté de 2024) ; version consolidée de l'Order de 1993.
+- Écosse : quel prix le panier applique.
+- Les temps écrits dans les phrases (« 25 working days », « 8 to 10 weeks »…) répètent les chaînes `time` des paramètres : s'ils changent, les deux sont à corriger.
+
+### Défauts de factory nouveaux
+8. `LANG_TAGS.en = "en"` sert à la fois à `hreflang` et aux dates : un site britannique date ses sources à l'américaine (`Sources.astro` l. 30, `BaseLayout.astro` l. 201). `LOCALE_TAG` existe mais n'est pas utilisé par ces deux gabarits.
+9. Les boutons de `[data-boutons]` n'ont ni `data-valeur` ni identifiant : le plan de test doit les viser par leur texte (`button:has-text(…)`).

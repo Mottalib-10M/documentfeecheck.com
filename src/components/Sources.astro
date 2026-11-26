@@ -17,7 +17,7 @@
  */
 import P from '../data/params-2026.json';
 import { displayDate } from '../lib/format';
-import { LANG_TAGS } from '../data/site-config';
+import { LOCALE_TAG } from '../data/site-config';
 import { libellesTrame } from '../lib/libelles-trame';
 // `intro` : phrase propre au site (check-portefeuille refuse la phrase commune recopiée d'un site à l'autre).
 interface Props { lang: string; intro?: string; ouvert?: boolean }
@@ -27,7 +27,7 @@ const { lang, intro, ouvert = false } = Astro.props;
 // à 9 langues qui retombaient sur l'anglais. Contrôle : tests/trame-2026-11-26.test.ts (couverture des langues).
 const L = libellesTrame(lang);
 type Src = { url: string; label: Record<string, string>; published?: string; retrieved?: string };
-const tag = LANG_TAGS[lang] ?? lang;
+const tag = LOCALE_TAG; // dates in the site's own style (26 November 2026), as everywhere else on the pages
 const jour = (d: string) => (/^\d{4}-\d{2}-\d{2}$/.test(d) ? displayDate(d, tag) : d);
 const [motPub, motLu, sansDate] = L.sourcesDates;
 const quand = (s: Src) => `${s.published ? `${motPub} ${jour(s.published)}` : sansDate}, ${motLu} ${jour(s.retrieved ?? P.retrieved_at)}`;

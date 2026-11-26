@@ -3,7 +3,7 @@ import { K } from '../k';
 export default defineGuide({
   id: 'death-certificate', group: 'certs', order: 3, mini: 'death', next: 'apostille',
   related: ['replacement-birth-certificate', 'marriage-certificate', 'certify-documents', 'apostille'],
-  sources: ['groOrder', 'nrsOrder', 'spOrder', 'groni', 'ieCerts', 'onDeath', 'qcFees', 'bcDeath', 'abDeath', 'mbFees', 'nsFees', 'peFees', 'nlFees', 'ntcaFees', 'nswFees', 'vicFees', 'waDeath', 'saDeath', 'nzDeath'],
+  sources: ['groOrder', 'nrsOrder', 'spOrder', 'groni', 'ieCerts', 'onDeath', 'qcFees', 'bcDeath', 'abDeath', 'mbFees', 'skDeath', 'nsFees', 'peFees', 'nlFees', 'ntcaFees', 'nswFees', 'vicFees', 'qldDeath', 'waDeath', 'saDeath', 'nzDeath'],
   en: {
     slug: 'death-certificate', nav: 'Death certificate copies', card: 'Total for the certified copies of a death certificate you need.',
     title: 'Death Certificate 2026: Cost of Certified Copies by Office',
@@ -33,7 +33,7 @@ ${h.table(['Office', 'First copy', 'Each further copy', 'Five copies'], (['ew', 
 ${certTable('death', ['uk', 'ie'], 'Death certificates, United Kingdom and Ireland')}
 ${certTable('death', ['ca'], 'Death certificates, Canadian provinces and territories')}
 ${certTable('death', ['au', 'nz'], 'Death certificates, Australian states and New Zealand')}
-<p>Alberta's ${h.mj(cert.ab.death.fee, 'ab')} is the government fee; the registry agent who takes the order adds its own. Newfoundland and Labrador issues a death certificate without a fee within the first year after the death, then charges ${h.mj(cert.nl.all.feeOffline, 'nl')}, or ${h.mj(cert.nl.all.fee, 'nl')} online. Queensland is shown without a figure because its death certificate page could not be read on ${readOn}.</p>
+<p>Alberta's ${h.mj(cert.ab.death.fee, 'ab')} is the government fee; the registry agent who takes the order adds its own. Newfoundland and Labrador issues a death certificate without a fee within the first year after the death, then charges ${h.mj(cert.nl.all.feeOffline, 'nl')}, or ${h.mj(cert.nl.all.fee, 'nl')} online.</p>
 <h2>When the certificates arrive</h2>
 <p>A death must be registered before any certificate exists. Once it is, British Columbia prints within 2 to 5 business days and Ontario within 15 business days, or 5 with its premium service at ${h.mj(cert.on.death.urgent, 'on')}. South Australia processes a priority order within 1 business day for ${h.mj(cert.sa.death.urgentAdd, 'sa')} more.</p>
 <h2>Copies for another country</h2>

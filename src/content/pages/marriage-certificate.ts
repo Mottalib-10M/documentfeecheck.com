@@ -3,7 +3,7 @@ import { K } from '../k';
 export default defineGuide({
   id: 'marriage-certificate', group: 'certs', order: 2, mini: 'marriage', next: 'change-of-name',
   related: ['change-of-name', 'replacement-birth-certificate', 'copy-of-divorce-certificate', 'apostille'],
-  sources: ['groOrder', 'nrsOrder', 'spOrder', 'groni', 'ieCerts', 'onMarriage', 'qcFees', 'bcMarriage', 'abMarriage', 'mbFees', 'nsFees', 'peFees', 'nlFees', 'ntcaFees', 'nswFees', 'vicFees', 'nzMarriage'],
+  sources: ['groOrder', 'nrsOrder', 'spOrder', 'groni', 'ieCerts', 'onMarriage', 'qcFees', 'bcMarriage', 'abMarriage', 'mbFees', 'skMarriage', 'nsFees', 'peFees', 'nlFees', 'ntcaFees', 'nswFees', 'vicFees', 'qldMarriage', 'waMarriage', 'saMarriage', 'nzMarriage'],
   en: {
     slug: 'marriage-certificate', nav: 'Marriage certificate copy', card: 'What a copy of your marriage certificate costs, and which format to ask for.',
     title: 'Marriage Certificate Copy 2026: Fee and Format by Office',
@@ -29,14 +29,14 @@ export default defineGuide({
 ${certTable('marriage', ['uk', 'ie'], 'Marriage certificates, United Kingdom and Ireland')}
 ${certTable('marriage', ['ca'], 'Marriage certificates, Canadian provinces and territories')}
 ${certTable('marriage', ['au', 'nz'], 'Marriage certificates, Australian states and New Zealand')}
-<p>Three Australian registries have a line without a figure for marriages: Queensland, Western Australia and South Australia. Their birth certificate pages were read, but the marriage certificate price was not on a page we could read on ${readOn}. It is probably the same fee as a birth certificate; we do not show a figure we have not read. The same goes for Tasmania, the Australian Capital Territory and the Northern Territory, and for Saskatchewan, New Brunswick, Yukon and Nunavut.</p>
+<p>Six offices have a line without a figure: Tasmania, the Australian Capital Territory and the Northern Territory, and New Brunswick, Yukon and Nunavut. Their pages refused automated reading on ${readOn}; we do not show a figure we have not read. The link in the table goes to each office.</p>
 <h2>Certificate or certified copy of the registration</h2>
 <p>Several Canadian offices sell two documents. The certificate is a short document with the names, the date and the place. The certified copy of the registration reproduces the full entry, with the parents' names and the witnesses. In Ontario the first costs ${h.mj(cert.on.marriage.fee, 'on')} and the second ${h.mj(cert.on.marriage.long, 'on')}; in British Columbia ${h.mj(cert.bc.marriage.fee, 'bc')} and ${h.mj(cert.bc.marriage.long, 'bc')}, and the province notes that certified copies are not used for general identification. Nova Scotia sells a photographic print of the registration at ${h.mj(cert.ns.all.long, 'ns')}.</p>
 <p>In the United Kingdom, Ireland, Australia and New Zealand there is a single official certificate. New Zealand also sells a printout of the entry at ${h.mj(cert.nz.marriage.printout, 'nz')}; ask whether a printout is accepted before choosing it over the certificate.</p>
 <h2>How long it takes</h2>
 <p>Standard times range from a few days to several weeks. The General Register Office sends the certificate 4 days after an order that includes the index reference. British Columbia prints a marriage certificate within 5 business days, then posts it from Victoria. Ontario takes 15 business days plus delivery, or 5 business days by courier with the premium service at ${h.mj(cert.on.marriage.urgent, 'on')}. New South Wales states up to 3 weeks for an online order. New Zealand states 8 working days.</p>
 <h2>After you have the certificate</h2>
-<p>A marriage certificate is the document many offices accept as proof of a new surname: the DVLA and HM Land Registry both change a name on it, with no fee. The ${h.a('change-of-name', 'change of name page')} shows where a registered change is needed instead. For a certificate that must be shown in another country, see ${h.a('apostille', 'apostille fees')}; for a marriage that has ended, the ${h.a('copy-of-divorce-certificate', 'copy of the divorce order')} comes from the court, not from the registry.</p>`;
+<p>A marriage certificate is the document many offices accept as proof of a new surname: the Driver and Vehicle Licensing Agency (DVLA) and HM Land Registry both change a name on it, with no fee. The ${h.a('change-of-name', 'change of name page')} shows where a registered change is needed instead. For a certificate that must be shown in another country, see ${h.a('apostille', 'apostille fees')}; for a marriage that has ended, the ${h.a('copy-of-divorce-certificate', 'copy of the divorce order')} comes from the court, not from the registry.</p>`;
     },
   },
 });
