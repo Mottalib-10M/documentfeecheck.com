@@ -1,0 +1,10 @@
+---
+/** §10.5: full-width hero band in the strong colour (navy of the UK flag), H1 and standfirst in white. */
+interface Props { h1: string; intro: string; small?: string }
+const { h1, intro, small } = Astro.props;
+---
+<header data-hero class="-mx-4 mb-5 border-b-4 border-flag-500 bg-accent-500 px-4 pb-6 pt-5 sm:rounded-xl sm:mx-0 sm:px-6">
+  <h1 class="font-serif text-[1.7rem] font-bold leading-tight text-white sm:text-3xl md:text-4xl">{h1}</h1>
+  <p class="mt-2 text-base text-white sm:text-lg">{intro}</p>
+  {small && <p class="mt-2 text-sm text-white">{small}</p>}
+</header>

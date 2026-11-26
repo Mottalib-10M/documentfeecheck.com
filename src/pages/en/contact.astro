@@ -1,0 +1,22 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import LegalIdentity from '../../components/LegalIdentity.astro';
+import { AUTHOR_NAME, CONTACT_EMAIL, LAST_UPDATED, SITE_NAMES } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+const lang = 'en';
+---
+<PageLayout title={`Contact – ${SITE_NAMES[lang]}`} description="Write to the publisher of Document Fee Check: report an official fee that has changed, a rule summed up wrongly, or ask how to embed the fee finder on your site." lang={lang} noindex={true} breadcrumbs={[{ label: 'Contact' }]} showAuthor={false}>
+  <div class="prose prose-slate max-w-none">
+    <h1>Contact</h1>
+    <p>One address: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. We are not a register office and cannot issue, find or apostille a document for you: each of those requests goes to the office named on the page you were reading.</p>
+    <h2>Reporting a fee that has changed</h2>
+    <p>Send the address of the official page that shows the new amount. Please do not send certificates, passport copies or reference numbers: we do not need them and do not want to hold them. How we handle a report is set out in the <a href={route('editorial', lang)}>editorial policy</a>.</p>
+    <h2>What we cannot answer</h2>
+    <p>Whether a given authority will accept your document, which route suits your case, or how a court will rule: those are questions for the authority itself, a notary or a solicitor.</p>
+    <h2>Embedding the fee finder</h2>
+    <p>Libraries, advice centres and community sites may embed the tool at no charge. The code is on the <a href={route('widget', lang)}>embed page</a>.</p>
+    <h2>Publisher</h2>
+    <LegalIdentity lang={lang} />
+    <p>{AUTHOR_NAME} is responsible for the content of {SITE_NAMES[lang]}; full details are in the <a href={route('terms', lang)}>legal notice</a>. Updated: {LAST_UPDATED}.</p>
+  </div>
+</PageLayout>

@@ -1,0 +1,16 @@
+check-sources: 111 source(s), 0 morte(s), 0 injoignable(s), 14 bloquée(s) aux robots
+  ? 403 https://www.gov.ie/en/service/124a70-apply-for-certificates  (à vérifier à la main)
+  ? 403 https://www.gov.ie/en/department-of-children-disability-and-equality/publications/certification-of-documents/  (à vérifier à la main)
+  ? 403 https://www.ireland.ie/en/dfa/overseas-travel/consular-services/authenticating-apostilles/  (à vérifier à la main)
+  ? 403 https://www.justice.vic.gov.au/statdecs  (à vérifier à la main)
+  ? 403 https://www.justice.vic.gov.au/certifiedcopies  (à vérifier à la main)
+  ? 403 https://www.gnb.ca/en/topic/family-home-community/vital-statistics/birth-certificate.html  (à vérifier à la main)
+  ? 403 https://yukon.ca/en/births-marriages-and-deaths/births/replace-birth-certificate  (à vérifier à la main)
+  ? 403 https://yukon.ca/en/name-change  (à vérifier à la main)
+  ? 403 https://www.gov.nu.ca/  (à vérifier à la main)
+  ? 403 https://www.justice.tas.gov.au/bdm/fees  (à vérifier à la main)
+  ? 403 https://nt.gov.au/law/bdm/births-deaths-and-marriages-office-fees  (à vérifier à la main)
+  ? 403 https://www.ndls.ie/how-to-apply/fees.html  (à vérifier à la main)
+  ? 403 https://www.ros.gov.uk/  (à vérifier à la main)
+  ? 403 https://www.accesscanberra.act.gov.au/births-relationships-and-deaths/births-relationships-and-deaths-related-forms-and-fees  (à vérifier à la main)
+EXIT 0

@@ -1,0 +1,35 @@
+---
+/** Home page (pillar, RECETTE §5): hero band, the fee finder, the quotable block, the folded text, then every page by topic. */
+import PageLayout from '../layouts/PageLayout.astro';
+import MiniSim from './calc/MiniSim';
+import Clamp from './Clamp.astro';
+import Fond from './Fond.astro';
+import Hero from './Hero.astro';
+import Sources from './Sources.astro';
+import { HOME } from '../content/home';
+import { route, type Locale } from '../i18n/routes';
+import { navCategories } from '../i18n/nav';
+import { helpers } from '../lib/helpers';
+import { AUTHOR_NAME } from '../data/site-config';
+import { faqSchema, organizationSchema, websiteSchema, webPageSchema, webApplicationSchema } from '../lib/seo';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const x = HOME;
+const H = helpers(lang);
+const path = route('home', lang);
+const resume = x.resume(H);
+const faqs = x.faqs(H);
+const jsonLd = [websiteSchema(lang), organizationSchema(lang), webPageSchema({ name: x.h1, description: x.description, path, lang }), webApplicationSchema({ name: x.h1, description: x.description, path, lang }), faqSchema(faqs, lang)];
+const cats = navCategories(lang, false);
+---
+<PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={faqs}>
+  <Hero h1={x.h1} intro={x.intro as string} small="Independent site: not a government office, not an agency, no contact details asked." />
+  <div data-outil class="mb-4"><MiniSim client:load kind="hub" lang={lang} idPrefix="home" /></div>
+  <Clamp text={resume} lang={lang} id="clamp-home" sentences={2} class="mt-6" />
+  <nav class="mt-6 grid gap-4 rounded-xl bg-accent-50 p-4 sm:grid-cols-2 lg:grid-cols-4" aria-label="Pages by topic">
+    {cats.map((c) => <div><p class="mb-1 w-fit border-b-4 border-flag-500 pb-1 text-sm font-bold text-navy-900">{c.label}</p><ul class="space-y-1 text-sm">{c.links.map((l) => <li><a href={l.href} class="text-accent-700 underline">{l.label}</a></li>)}</ul></div>)}
+  </nav>
+  <Fond lang={lang} titre="All fees side by side, the example and what we could not read"><Fragment set:html={x.body(H)} /></Fond>
+  <Sources lang={lang} intro="Official pages read for this site, each with its date of publication when the page shows one. Read on" />
+  <p class="mt-3 text-sm text-navy-800">Site published by <a href={route('about', lang)} class="underline">{AUTHOR_NAME}</a>, a private publisher independent of every government office and agency.</p>
+</PageLayout>

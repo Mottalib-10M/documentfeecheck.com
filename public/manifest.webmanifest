@@ -1,0 +1,21 @@
+{
+ "name": "Document Fee Check",
+ "short_name": "Document Fee Check",
+ "description": "Official fees and steps for certificates, apostilles, name changes and statutory declarations in the UK, Ireland, Canada, Australia and New Zealand, dated and sourced. No form.",
+ "start_url": "/en/",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#012169",
+ "icons": [
+  {
+   "src": "/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { AUTHOR_NAME, CONTACT_EMAIL, AUTHOR_ROLE, SITE_NAMES } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+import { personSchema, organizationSchema, breadcrumbSchema, profilePageSchema } from '../../lib/seo';
+import { displayDate } from '../../lib/format';
+import { P } from '../../lib/engine/params';
+const lang = 'en';
+---
+<PageLayout title="Document Fee Check: Who Publishes It, and Why It Exists" description="Who publishes Document Fee Check, why an independent page of official fees for certificates and apostilles exists, its sources, and how to report an error." lang={lang} jsonLd={[personSchema(lang), organizationSchema(lang), profilePageSchema({ path: route('about', lang), lang }), breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: 'About', path: route('about', lang) }])]} breadcrumbs={[{ label: 'About' }]}>
+  <div class="prose prose-slate max-w-none">
+    <h1>About {SITE_NAMES[lang]}</h1>
+    <div class="not-prose mb-6"><p class="text-lg font-semibold text-navy-900">{AUTHOR_NAME}</p><p class="text-navy-700">{AUTHOR_ROLE[lang]}</p></div>
+    <p>{SITE_NAMES[lang]} is published by {AUTHOR_NAME}, a private publisher. It answers one question for people who need a certificate, an apostille, a change of name or a statutory declaration: what does the office itself charge, and how long does it say it takes?</p>
+    <h2>Why this site exists</h2>
+    <p>The official fee for a birth certificate or an apostille is small, yet it is hard to find among the offers of agencies that resell the same service. Official pages give the fee, but one office and one document at a time, in five countries with thirteen provinces and eight states between them. We read those pages, date every amount and put them side by side.</p>
+    <h2>Where the figures come from</h2>
+    <p>From the register offices, courts and foreign ministries themselves, read on {displayDate(P.retrieved_at, 'en-GB')} and listed on the <a href={route('method', lang)}>method page</a>. Where a page could not be read, the site says so and shows no figure.</p>
+    <h2>What we are not</h2>
+    <p>{AUTHOR_NAME} is not a government body, a register office, an apostille agency, a notary or a law firm. We order nothing on your behalf, sell no service, earn no commission and ask for no personal details. Nothing here is legal advice.</p>
+    <h2>Funding and data</h2>
+    <p>The site is free and has no sign-up. The tools run in your browser; your choices are not sent to us. If advertising appears one day, it will be labelled and kept away from the tools.</p>
+    <h2>Write to us</h2>
+    <p>A fee has changed, or a rule is summed up wrongly: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. See also the <a href={route('editorial', lang)}>editorial policy</a> and the <a href={route('terms', lang)}>legal notice</a>.</p>
+  </div>
+</PageLayout>

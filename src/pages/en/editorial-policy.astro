@@ -1,0 +1,24 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { AUTHOR_NAME, CONTACT_EMAIL, LAST_UPDATED, SITE_NAMES } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+const lang = 'en';
+---
+<PageLayout title={`Editorial policy – ${SITE_NAMES[lang]}`} description="How Document Fee Check selects its sources, reads each official fee before publishing it, marks what it could not read, rereads the pages and corrects errors." lang={lang} noindex={true} breadcrumbs={[{ label: 'Editorial policy' }]} showAuthor={false}>
+  <div class="prose prose-slate max-w-none">
+    <h1>Editorial policy and corrections</h1>
+    <p>A wrong fee sends someone a cheque for the wrong amount, or into the arms of an agency they did not need. This page says how figures get onto the site and what happens when one is wrong.</p>
+    <h2>Who answers for the content</h2><p>{AUTHOR_NAME} answers for each fee and each rule summarised here. Report anything that does not match its source to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+    <h2>Official sources, read by us</h2>
+    <p>Amounts come from the pages, forms and regulations of the offices that charge them: register offices, courts, foreign ministries, transport agencies, land registries. Rules come from the same offices and from the legislation itself. Nothing is taken from an agency, a forum or a press article, and nothing from a search result snippet.</p>
+    <h2>When a page cannot be read</h2><p>Some government sites block automated reading. In that case the site shows no amount for that office, says "not verified" and gives the link. We prefer a gap to a guess.</p>
+    <h2>When two official pages disagree</h2><p>Both figures are shown with their sources and dates, and the tool says which one it calculates with and why.</p>
+    <h2>No recommended provider</h2><p>We recommend no agency, notary, solicitor or translator, and none has paid to be mentioned.</p>
+    <h2>Checks before publication</h2><p>Each amount is covered by an automated test that states the figure quoted from the official page. A change to the data without a matching change to the test stops the build.</p>
+    <h2>Review schedule</h2><p>Fees are reread at least once a year and whenever an office announces a change: 1 January for the Australian federal fees, 1 April for several Canadian provinces, 1 July for Australian registries. The date read is displayed on each page.</p>
+    <h2>Corrections</h2>
+    <ol><li>We check the report against the office's own page.</li><li>We correct the data file and its test.</li><li>The pages affected show the new date.</li></ol>
+    <h2>Independence</h2><p>The publisher has no commercial tie to any office, agency or professional mentioned. If that changes, it will be stated here.</p>
+    <p>See also the <a href={route('method', lang)}>method</a>. Version: {LAST_UPDATED}.</p>
+  </div>
+</PageLayout>
