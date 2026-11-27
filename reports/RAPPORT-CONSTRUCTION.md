@@ -137,3 +137,16 @@ Build sans erreur (30 pages), vitest 130 verts, `check:statique` EXIT 0 (journal
 13. Libellés du correctif C : « Forget it » lu comme une rebuffade par les trois testeurs ; « so the other pages can use it » incompris.
 14. `engine.test.ts` (toutes les combinaisons) dépasse 5 s par test quand le Mac est chargé : `testTimeout` porté à 120 s dans le site.
 15. `PageLayout.astro` date encore avec `LANG_TAGS` (encart auteur « November 26, 2026 » sur un site britannique).
+
+## Portage de la factory du 27/11 (correctifs D, D3, D4) — 2026-11-27
+
+- Corrections d'après tour 01 reprises (`git checkout acabcad -- src`, commit 6bd68ae) : lien vers l'office, unité du champ, délai irlandais « not counting the time in the post », sigles, page Method, « Clear my choice ».
+- Trame fusionnée à trois voies (base `banc-D/_trame` 6bc88c2, trame `_trame` d85355f), commit 788d146 : lib, composants, `Exemple.astro`, `exemple-page.ts`, tests 27 / 27b / 27c, scripts de contrôle D2, `check:statique` + `check-charte`, `check-reste-autre-site`, `relever-statique`. Conflits réglés à la main : `PageLayout` (date en `LOCALE_TAG` du site gardée + prop `hero` de la trame), `NumberField` et `libelles-trame` (version trame, elle contient déjà « Clear my choice »).
+- Specs (commit 01a9d66) : étape suivante par issue (`out.ensuite`), tirée des pages officielles déjà lues (lien « Open the official page » de `params.sources`) ; la ligne « Office » passe dans l'étape suivante (résultats plus courts) ; verdicts en gros (`reponse`) pour legalise, declform, onlinedecl, sickleave ; alertes devenues étapes suivantes quand c'étaient des consignes. Règle « argent d'abord » : le test D5 du banc (`trame-2026-11-27d`, pas encore dans `_trame`) passe sur les specs du site (seul le cas de rendu échoue : composant D5 non livré).
+- Pages : exemple chiffré du résumé marqué `<!--ex-->` (accueil, apostille-british-birth-certificate), rendu par `exempleEnLigne`.
+- Statique à 0 (`reports/logs/check-statique-2026-11-27.log`). PLAN-TEST : « Fast service » en bouton.
+
+### Défauts de factory vus au portage
+16. `_template/src/lib/exemple-page.ts` l. 11 : sans marqueur, `exempleEnLigne` renvoie le résumé échappé, que `Clamp.astro` échappe encore (« Land &amp;amp; Property Services »). Contourné dans le site : appel seulement si le résumé contient `<!--ex-->`.
+- D6 (libellé du repli « Affiner le calcul : N autres données ») non porté : captures déjà faites quand la consigne est arrivée. Le site n'a d'ailleurs aucun champ en repli (`avance`).
+- Passage sous verrou : check:navigateur à 0, 84 captures, 0 erreur JS. Tour 02 (`reports/test-naif-2026-11-27-tour02`, version 01a9d66) : 8/7/7, 8/7/7, 8/7/8 → 8,0 / 7,0 / 7,3 (tour 01 : 8,0 / 7,3 / 7,3). `check-test-naif.py` : 0 défaut. Arrêt : aucune correction après le tour.
