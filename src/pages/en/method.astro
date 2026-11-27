@@ -24,7 +24,7 @@ const C: any = P.cert; const A: any = P.apostille;
 <PageLayout title={title} description={description} lang={lang} jsonLd={[webPageSchema({ name: h1, description, path, lang }), breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: h1, path }])]} breadcrumbs={[{ label: h1 }]}>
   <Hero h1={h1} intro={`Every amount on ${SITE_NAMES[lang]} is an official fee, read on the office's own page on ${d(P.retrieved_at)}.`} />
   <div class="prose prose-slate max-w-none">
-    <p>{SITE_NAMES[lang]} shows what register offices, courts and foreign ministries charge for certificates, apostilles, changes of name and related paperwork in the United Kingdom, Ireland, Canada, Australia and New Zealand. It does not show what agencies, notaries or solicitors charge on top. All the amounts sit in one data file, <code>src/data/params-2026.json</code>; no page contains an amount typed by hand.</p>
+    <p>{SITE_NAMES[lang]} shows what register offices, courts and foreign ministries charge for certificates, apostilles, changes of name and related paperwork in the United Kingdom, Ireland, Canada, Australia and New Zealand. It does not show what agencies, notaries or solicitors charge on top. All the amounts are kept in one checked list; no page contains an amount typed by hand.</p>
     <h2>1. What counts as read</h2>
     <p>A fee is published here only when we have read it on the office's own page, form or regulation, and can quote the sentence. A figure seen in a search result, on an agency's site or in a news article is not used. Each source is listed with the date of publication when the page shows one, and the date we read it.</p>
     <h2>2. Two official prices for one certificate: Scotland</h2>
