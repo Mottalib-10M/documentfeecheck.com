@@ -10,6 +10,7 @@ import { HOME } from '../content/home';
 import { route, type Locale } from '../i18n/routes';
 import { navCategories } from '../i18n/nav';
 import { helpers } from '../lib/helpers';
+import { exempleEnLigne } from '../lib/exemple-page';
 import { AUTHOR_NAME } from '../data/site-config';
 import { faqSchema, organizationSchema, websiteSchema, webPageSchema, webApplicationSchema } from '../lib/seo';
 interface Props { lang: Locale }
@@ -17,7 +18,7 @@ const { lang } = Astro.props;
 const x = HOME;
 const H = helpers(lang);
 const path = route('home', lang);
-const resume = x.resume(H);
+const resume = ((r) => (r.includes('<!--ex-->') ? exempleEnLigne(r, 'hub', lang) : r))(x.resume(H));
 const faqs = x.faqs(H);
 const jsonLd = [websiteSchema(lang), organizationSchema(lang), webPageSchema({ name: x.h1, description: x.description, path, lang }), webApplicationSchema({ name: x.h1, description: x.description, path, lang }), faqSchema(faqs, lang)];
 const cats = navCategories(lang, false);
