@@ -6,8 +6,10 @@ import { route } from '../../i18n/routes';
 const lang = 'en';
 ---
 <PageLayout title={`Contact – ${SITE_NAMES[lang]}`} description="Write to the publisher of Document Fee Check: report an official fee that has changed, a rule summed up wrongly, or ask how to embed the fee finder on your site." lang={lang} noindex={true} breadcrumbs={[{ label: 'Contact' }]} showAuthor={false}>
+  <header data-hero class="-mx-4 mb-5 border-b-4 border-flag-500 bg-accent-500 px-4 pb-6 pt-5 sm:rounded-xl sm:mx-0 sm:px-6">
+    <h1 class="font-serif text-[1.7rem] font-bold leading-tight text-white sm:text-3xl md:text-4xl">Contact</h1>
+  </header>
   <div class="prose prose-slate max-w-none">
-    <h1>Contact</h1>
     <p>One address: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. We are not a register office and cannot issue, find or apostille a document for you: each of those requests goes to the office named on the page you were reading.</p>
     <h2>Reporting a fee that has changed</h2>
     <p>Send the address of the official page that shows the new amount. Please do not send certificates, passport copies or reference numbers: we do not need them and do not want to hold them. How we handle a report is set out in the <a href={route('editorial', lang)}>editorial policy</a>.</p>

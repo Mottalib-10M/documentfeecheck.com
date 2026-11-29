@@ -6,8 +6,10 @@ import { route } from '../../i18n/routes';
 const lang = 'en';
 ---
 <PageLayout title={`Legal notice – ${SITE_NAMES[lang]}`} description="Legal notice of Document Fee Check: publisher, director of publication, host, purpose of the site, official data reused and its licences, limits of liability." lang={lang} noindex={true} breadcrumbs={[{ label: 'Legal notice' }]} showAuthor={false}>
+  <header data-hero class="-mx-4 mb-5 border-b-4 border-flag-500 bg-accent-500 px-4 pb-6 pt-5 sm:rounded-xl sm:mx-0 sm:px-6">
+    <h1 class="font-serif text-[1.7rem] font-bold leading-tight text-white sm:text-3xl md:text-4xl">Legal notice</h1>
+  </header>
   <div class="prose prose-slate max-w-none">
-    <h1>Legal notice</h1>
     <p>Information given under article 6 of French law no. 2004-575 of 21 June 2004 (LCEN): the publisher is established in France.</p>
     <h2>Publisher</h2>
     <LegalIdentity lang={lang} />
