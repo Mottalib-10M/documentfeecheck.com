@@ -10,7 +10,8 @@ export const CURRENCY = 'GBP';
 export const YEAR = 2026;
 /** Année de création du site — signal d'ancienneté (RECETTE §8.0). */
 export const SITE_FOUNDED = '2026-11-26';
-export const LAST_UPDATED = '2026-11-26';
+// Date tirée de git par scripts/date-maj.mjs (prebuild), MASTERFACTORY IV.8.2.
+export { date as LAST_UPDATED } from './date-maj.json';
 export const AUTHOR_NAME = 'Radif Partners';
 export const AUTHOR_ROLE: Record<string, string> = {"en": "Independent publisher of the official fees and steps for certificates, apostilles, name changes and statutory declarations in the UK, Ireland, Canada, Australia and New Zealand"};
 export const AUTHOR_DESC: Record<string, string> = {"en": "Radif Partners reads the fee schedules of the General Register Office, National Records of Scotland, GRONI, the Irish GRO, the FCDO Legalisation Office, the Department of Foreign Affairs, Global Affairs Canada and the provincial apostille offices, the provincial vital statistics offices, DFAT, the Australian state registries of births, deaths and marriages, and the New Zealand Department of Internal Affairs. Every amount is dated and linked, and your browser adds them up for your document, your country and your state. We sell no apostille or certificate service, take no referral fee and ask for no contact details."};

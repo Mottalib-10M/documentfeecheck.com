@@ -1,0 +1,6 @@
+[
+  {"page": "/en/apostille/", "chiffre": "Apostille et authentification DFAT (Australie) au 1er janvier 2027 (A$105 en 2026, indexé sur l'IPC)", "source": "formulaire DLRF du DFAT, https://netherlands.embassy.gov.au/files/thag/Document-Legalisation-Request-Form-2026_0.pdf (chercher l'édition 2027)", "relireLe": "2027-01-02"},
+  {"page": "/en/replacement-birth-certificate/", "chiffre": "Certificat d'état civil du Québec, nouveau barème au 1er avril 2027 (CA$38.50 en ligne jusqu'au 31 mars 2027)", "source": "Directeur de l'état civil, https://etatcivil.gouv.qc.ca/en/Certificate-copy/processing-time.html", "relireLe": "2027-04-01"},
+  {"page": "/en/replacement-birth-certificate/", "chiffre": "Frais des registres NSW, Victoria et Queensland au 1er juillet 2027", "source": "https://www.nsw.gov.au/departments-and-agencies/births-deaths-marriages/fees-and-processing-times ; https://www.bdm.vic.gov.au/fees ; https://www.qld.gov.au/family/births/births-and-registrations/get-birth-certificate", "relireLe": "2027-07-01"},
+  {"page": "/en/apostille/", "chiffre": "Frais du GRO et de l'apostille FCDO pour l'exercice 2027-2028 (habituellement révisés en avril)", "source": "https://www.gov.uk/order-copy-birth-death-marriage-certificate ; https://www.gov.uk/get-document-legalised", "relireLe": "2027-04-01"}
+]
